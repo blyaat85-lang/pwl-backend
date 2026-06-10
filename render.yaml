@@ -1,0 +1,28 @@
+# Render Blueprint — bundled bot + API
+# Le user click "Deploy to Render" + connecte le repo GitHub, Render auto-cree tout.
+services:
+  - type: web
+    name: pwl-api
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: bash start.sh
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BOT_SECRET
+        sync: false      # user remplit dans le dashboard apres deploy
+      - key: HMAC_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false      # Koyeb postgres URL
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: ADMIN_ROLE_ID
+        sync: false
+      - key: API_URL
+        value: http://127.0.0.1:10000  # bot tape l'API localement (meme container)
